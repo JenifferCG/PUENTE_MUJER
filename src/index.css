@@ -369,6 +369,38 @@ h2 em {
   color: #9b8e94;
   white-space: nowrap;
 }
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 860px;
+  margin: -16px auto 36px;
+  padding: 0 16px;
+}
+.category-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid #ddd3ce;
+  background: var(--paper);
+  color: var(--ink);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.category-pill:hover {
+  border-color: var(--mauve);
+  color: var(--mauve-deep);
+  transform: translateY(-1px);
+}
+.category-pill.active {
+  background: var(--mauve);
+  border-color: var(--mauve);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(140, 100, 125, 0.22);
+}
 .resource-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -995,5 +1027,203 @@ footer button {
   .footer-bottom {
     flex-direction: column;
     gap: 8px;
+  }
+}
+
+/* ============================================================
+   MODALES — Fase 3.2
+   ============================================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(44, 34, 40, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  animation: modal-fade-in 0.18s ease;
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 32px 80px rgba(44, 34, 40, 0.22);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modal-slide-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  outline: none;
+  border-radius: 2px;
+}
+
+@keyframes modal-slide-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border: 0;
+  background: rgba(140, 100, 125, 0.08);
+  color: var(--mauve);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+  z-index: 1;
+}
+.modal-close:hover {
+  background: rgba(140, 100, 125, 0.18);
+}
+
+.modal-body {
+  padding: 32px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.modal-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.modal-category {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: var(--mauve);
+  text-transform: uppercase;
+  background: rgba(140, 100, 125, 0.09);
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.modal-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 22px;
+}
+
+.modal-section {
+  margin-bottom: 18px;
+}
+
+.modal-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--mauve);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.modal-section p {
+  font-size: 13px;
+  color: #716569;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.modal-section a {
+  color: var(--mauve-deep);
+  font-size: 13px;
+  word-break: break-all;
+}
+.modal-section a:hover {
+  text-decoration: underline;
+}
+
+.modal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mauve);
+  margin-bottom: 12px;
+}
+
+.modal-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: white !important;
+  background: var(--mauve);
+  padding: 11px 18px;
+  border-radius: 3px;
+  text-decoration: none !important;
+  transition: background 0.2s;
+}
+.modal-link-button:hover {
+  background: var(--mauve-deep);
+}
+
+.modal-resource-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal-resource-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.modal-cta {
+  margin-top: 24px;
+  align-self: flex-start;
+}
+
+/* Tarjeta org con cursor pointer cuando es clickeable */
+.org-card--clickable {
+  cursor: pointer;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s,
+    border-color 0.22s;
+}
+.org-card--clickable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(72, 50, 64, 0.1);
+  border-color: #d0bfc8;
+}
+.org-card--clickable:focus-visible {
+  outline: 2px solid var(--mauve);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .modal-body {
+    padding: 28px 22px 24px;
+  }
+  .modal-panel {
+    max-height: 92vh;
   }
 }
